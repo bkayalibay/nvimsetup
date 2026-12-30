@@ -1,0 +1,15 @@
+# Copy to .clangd in the directory that holds your PSP projects, and replace
+# /path/to/pspdev (clangd does not expand variables). Editor only.
+# clangd doesn't know psp-gcc's "psp" target, so use the closest one (32-bit
+# little-endian MIPS) and PSP headers instead of the macOS SDK's.
+CompileFlags:
+  Add: [--target=mipsel-unknown-elf, -nostdlibinc]
+---
+# C++ standard library. Update the version here if you upgrade pspdev's GCC.
+If:
+  PathMatch: .*\.(cpp|cc|cxx|hpp|hh)
+CompileFlags:
+  Add:
+    - -isystem/path/to/pspdev/psp/include/c++/15.2.0
+    - -isystem/path/to/pspdev/psp/include/c++/15.2.0/psp
+    - -isystem/path/to/pspdev/psp/include
